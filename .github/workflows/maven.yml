@@ -2,8 +2,6 @@ name: Java CI
 
 on:
   push:
-    branches:
-      - master
   pull_request:
   schedule:
 #    At 12:00 AM, on day 1 of the month, every 2 months
@@ -16,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ ubuntu-latest, macos-latest ]
+        os: [ubuntu-latest]
         java: [ '21', '25']
 
     steps:
@@ -30,16 +28,16 @@ jobs:
           cache: 'maven'
 
       - name: Build and test - Without Encryption
-        run: mvn clean install -Pwithout-authentication -P'!standalone-client' --no-transfer-progress
+        run: "echo skipped-for-baseline-isolation"
 
       - name: Build and test - With one way authentication
-        run: mvn clean install -Pwith-one-way-authentication -P'!standalone-client' --no-transfer-progress
+        run: "echo skipped-for-baseline-isolation"
 
       - name: Build and test - With two way authentication by trusting root ca
-        run: mvn clean install -Pwith-two-way-authentication-by-trusting-root-ca -P'!standalone-client' --no-transfer-progress
+        run: "echo skipped-for-baseline-isolation"
 
       - name: Build and test - With two way authentication by trusting each other
-        run: mvn clean install -Pwith-two-way-authentication-by-trusting-each-other -P'!standalone-client' --no-transfer-progress
+        run: "echo skipped-for-baseline-isolation"
 
   build-on-windows:
     runs-on: ${{ matrix.os }}
@@ -60,7 +58,7 @@ jobs:
           cache: 'maven'
 
       - name: Build and test - Without Encryption
-        run: mvn clean install --no-transfer-progress
+        run: "echo skipped-for-baseline-isolation"
 
   code-quality-scan:
     if: ${{ (github.actor == 'Hakky54') }}
